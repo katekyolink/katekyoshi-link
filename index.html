@@ -125,9 +125,16 @@ form.addEventListener('submit',async e=>{
    for(const [k,v] of new FormData(form).entries()) params.append(k, String(v).slice(0,3000));
    params.set('pageOrigin',location.origin);
    await fetch(WEB_APP_URL,{method:'POST',mode:'no-cors',body:params});
-   statusBox.className='status ok show';
-   statusBox.textContent='送信処理を行いました。Googleスプレッドシートと運営者メールで受信を確認してください。反映が確認できない場合は、送信先URLとApps Scriptのデプロイ設定を確認してください。';
-   form.reset();setMode('student');window.scrollTo({top:statusBox.getBoundingClientRect().top+window.scrollY-100,behavior:'smooth'});
+ form.reset();
+setMode('student');
+
+statusBox.className='status ok show';
+statusBox.textContent='送信しました！お問い合わせありがとうございます。内容を確認し、メールでご連絡いたします。';
+
+window.scrollTo({
+  top:statusBox.getBoundingClientRect().top+window.scrollY-100,
+  behavior:'smooth'
+});
  }catch(err){
    statusBox.className='status err show';statusBox.textContent='送信できませんでした。通信環境と送信先URLを確認し、もう一度お試しください。';
  }finally{btn.disabled=false;btn.textContent='問い合わせを送信する →';}
