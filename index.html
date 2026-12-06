@@ -83,6 +83,41 @@ footer{text-align:center;color:#89968b;font-size:10px;letter-spacing:.1em;margin
 <div class="field" id="subjectsWrap"><label for="subjects">希望科目<span class="opt">任意</span></label><input id="subjects" name="subjects" maxlength="200" placeholder="例：数学・英語・物理"></div>
 <div class="field" id="availabilityWrap" hidden><label for="availability">指導可能な曜日・時間<span class="opt">任意</span></label><input id="availability" name="availability" maxlength="200" placeholder="例：土曜午後、平日18時以降"></div>
 <div class="field" id="schoolWrap" hidden><label for="school">大学・学部・学年<span class="req">必須</span></label><input id="school" name="school" maxlength="200" placeholder="例：〇〇大学 医学部 2年"></div>
+ <!-- 講師登録専用の入力項目 -->
+
+<div class="field" id="highSchoolWrap" hidden>
+  <label for="highSchool">出身高校<span class="req">必須</span></label>
+  <input id="highSchool" name="highSchool"
+         maxlength="200" placeholder="例：〇〇高校">
+</div>
+
+<div class="field" id="statusWrap" hidden>
+  <label for="status">在籍状況<span class="req">必須</span></label>
+  <select id="status" name="status">
+    <option value="">選択してください</option>
+    <option value="在学中">在学中</option>
+    <option value="卒業">卒業</option>
+    <option value="その他">その他</option>
+  </select>
+</div>
+
+<div class="field" id="gradeLevelsWrap" hidden>
+  <label for="gradeLevels">指導可能学年<span class="req">必須</span></label>
+  <input id="gradeLevels" name="gradeLevels"
+         maxlength="200" placeholder="例：中学生・高校生・浪人生">
+</div>
+
+<div class="field" id="regionWrap" hidden>
+  <label for="region">対応地域<span class="opt">任意</span></label>
+  <input id="region" name="region"
+         maxlength="200" placeholder="例：大阪市・京都市・オンライン全国対応">
+</div>
+
+<div class="field" id="hourlyRateWrap" hidden>
+  <label for="hourlyRate">希望時給<span class="opt">任意</span></label>
+  <input id="hourlyRate" name="hourlyRate"
+         maxlength="100" placeholder="例：8000円">
+</div>
 <div class="field" id="experienceWrap" hidden><label for="experience">指導経験<span class="opt">任意</span></label><select id="experience" name="experience"><option value="">選択してください</option><option>指導経験なし</option><option>家庭教師経験あり</option><option>塾講師経験あり</option><option>その他の指導経験あり</option></select></div>
 <div class="field full"><label for="message">相談内容・自己紹介<span class="opt">任意</span></label><textarea id="message" name="message" maxlength="3000" placeholder="現在のお悩み、希望する先生像、指導経験・得意科目などをご自由にお書きください。"></textarea></div>
 </div>
@@ -106,18 +141,86 @@ const TUTOR_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw_AzHgpiVP4U
 const form=document.getElementById('contactForm'), statusBox=document.getElementById('status');
 const studentTab=document.getElementById('studentTab'), tutorTab=document.getElementById('tutorTab');
 const formType=document.getElementById('formType');
-const studentOnly=['gradeWrap','goalWrap','formatWrap','subjectsWrap'];
-const tutorOnly=['availabilityWrap','schoolWrap','experienceWrap'];
-function setMode(mode){
- const tutor=mode==='tutor'; formType.value=mode;
- studentTab.classList.toggle('active',!tutor);tutorTab.classList.toggle('active',tutor);
- studentTab.setAttribute('aria-selected',String(!tutor));tutorTab.setAttribute('aria-selected',String(tutor));
- document.getElementById('formTitle').textContent=tutor?'家庭教師の登録相談':'家庭教師のご相談';
- document.getElementById('formSub').textContent=tutor?'得意科目や指導経験、指導可能な時間を教えてください。＊は必須項目です。':'希望する指導や現在のお悩みを教えてください。＊は必須項目です。';
- studentOnly.forEach(id=>{const el=document.getElementById(id);el.hidden=tutor;el.querySelectorAll('input,select').forEach(x=>x.required=!tutor && (x.id==='grade'||x.name==='format'));});
- tutorOnly.forEach(id=>{const el=document.getElementById(id);el.hidden=!tutor;el.querySelectorAll('input,select').forEach(x=>x.required=tutor && x.id==='school');});
- document.getElementById('message').placeholder=tutor?'指導経験、得意科目、指導方針などをご自由にお書きください。':'現在のお悩み、希望する先生像などをご自由にお書きください。';
- statusBox.className='status';statusBox.textContent='';
+const studentOnly = [
+  'gradeWrap',
+  'goalWrap'
+];
+
+const tutorOnly = [
+  'availabilityWrap',
+  'schoolWrap',
+  'experienceWrap',
+  'highSchoolWrap',
+  'statusWrap',
+  'gradeLevelsWrap',
+  'regionWrap',
+  'hourlyRateWrap'
+];
+function setMode(mode) {
+  const tutor = mode === 'tutor';
+
+  formType.value = mode;
+
+  studentTab.classList.toggle('active', !tutor);
+  tutorTab.classList.toggle('active', tutor);
+
+  studentTab.setAttribute('aria-selected', String(!tutor));
+  tutorTab.setAttribute('aria-selected', String(tutor));
+
+  document.getElementById('formTitle').textContent =
+    tutor ? '家庭教師の登録相談' : '家庭教師のご相談';
+
+  document.getElementById('formSub').textContent =
+    tutor
+      ? '経歴や指導可能科目などを教えてください。＊は必須項目です。'
+      : '希望する指導や現在のお悩みを教えてください。＊は必須項目です。';
+
+  studentOnly.forEach(id => {
+    document.getElementById(id).hidden = tutor;
+  });
+
+  tutorOnly.forEach(id => {
+    document.getElementById(id).hidden = !tutor;
+  });
+
+  // 必須項目の設定
+  document.getElementById('grade').required = !tutor;
+
+  document.querySelectorAll('input[name="format"]').forEach(el => {
+    el.required = !tutor;
+  });
+
+  document.getElementById('school').required = tutor;
+  document.getElementById('highSchool').required = tutor;
+  document.getElementById('status').required = tutor;
+  document.getElementById('gradeLevels').required = tutor;
+  document.getElementById('subjects').required = tutor;
+
+  // 科目欄のラベルを切り替える
+  const subjectsLabel =
+    document.querySelector('label[for="subjects"]');
+
+  subjectsLabel.innerHTML = tutor
+    ? '指導可能科目<span class="req">必須</span>'
+    : '希望科目<span class="opt">任意</span>';
+
+  // 指導形式のラベルを切り替える
+  const formatLabel = document.querySelector('#formatWrap .label');
+
+  formatLabel.innerHTML = tutor
+    ? '対応形式<span class="req">必須</span>'
+    : '希望する指導形式<span class="req">必須</span>';
+
+  document.getElementById('message').placeholder = tutor
+    ? '指導経験、得意科目、指導方針などをご自由にお書きください。'
+    : '現在のお悩み、希望する先生像などをご自由にお書きください。';
+
+  // 送信ボタンの表示
+  document.getElementById('submitBtn').textContent =
+    tutor ? '講師登録を送信する →' : '問い合わせを送信する →';
+
+  statusBox.className = 'status';
+  statusBox.textContent = '';
 }
 studentTab.addEventListener('click',()=>setMode('student'));tutorTab.addEventListener('click',()=>setMode('tutor'));
 document.querySelectorAll('[data-mode="tutor"]').forEach(link=>link.addEventListener('click',()=>setMode('tutor')));
