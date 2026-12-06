@@ -93,12 +93,16 @@ footer{text-align:center;color:#89968b;font-size:10px;letter-spacing:.1em;margin
 
 <div class="field" id="statusWrap" hidden>
   <label for="status">在籍状況<span class="req">必須</span></label>
-  <select id="status" name="status" style="display:block; width:100%; min-height:44px; background-color:#fcfdf9; color:#26382e;">
-    <option value="">選択してください</option>
-    <option value="在学中">在学中</option>
-    <option value="卒業">卒業</option>
-    <option value="その他">その他</option>
-  </select>
+<select
+  id="status"
+  name="status"
+  style="display:block; width:100%; height:48px; min-height:48px; color:#26382e; background:#fcfdf9; font-size:16px;"
+>
+  <option value="" selected>選択してください</option>
+  <option value="在学中">在学中</option>
+  <option value="卒業">卒業</option>
+  <option value="その他">その他</option>
+</select>
 </div>
 <div class="field" id="gradeLevelsWrap" hidden>
   <label for="gradeLevels">指導可能学年<span class="req">必須</span></label>
