@@ -123,7 +123,7 @@ footer{text-align:center;color:#89968b;font-size:10px;letter-spacing:.1em;margin
 <label class="consent"><input id="consent" name="consent" type="checkbox" value="同意" required><span>問い合わせへの対応のため、入力情報が運営者に送信・保存されることに同意します。<span style="color:#a33b32">（必須）</span><br><span style="color:#879388">公開前に、運営者情報とプライバシーポリシーを実態に合わせて整備してください。</span></span></label>
 <button class="submit" id="submitBtn" type="submit">問い合わせを送信する →</button>
 <p class="small">送信内容は問い合わせ対応の目的で利用します。パスワードや不要な機微情報は入力しないでください。</p>
-<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="status" id="statusBox" role="status" aria-live="polite"></div>
 </form></main>
 <aside class="aside"><section class="asidebox dark"><h3>お問い合わせの流れ</h3><p>内容を確認し、メールでご連絡します。</p><div class="steps"><div class="step"><div class="stepnum">1</div><div><b>フォーム入力</b><span>希望条件・相談内容を送信</span></div></div><div class="step"><div class="stepnum">2</div><div><b>内容を確認</b><span>運営者が条件を確認</span></div></div><div class="step"><div class="stepnum">3</div><div><b>メールでご案内</b><span>次のステップをご相談</span></div></div></div></section>
 <section class="asidebox"><h3>生徒・保護者の方</h3><p>志望校対策、苦手科目、学習計画、先生との相性などをご相談ください。</p></section><section class="asidebox"><h3>家庭教師に登録したい方</h3><p>在籍大学・得意科目・指導経験・指導可能な時間帯などをお知らせください。</p></section></aside></div>
@@ -137,7 +137,7 @@ footer{text-align:center;color:#89968b;font-size:10px;letter-spacing:.1em;margin
 /* 公開前に Code.gs の WEB_APP_URL を設定してください。 */
 const TUTOR_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw_AzHgpiVP4U-ODJ_L5uFi5OnzB15djbwPhV8uStj4deV9eOfrG-r-PFEJRa09UXODcw/exec';
  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwedlVZ6aI9oitR2kB5hUc7ook8b-jNbsjtFnY5AnI2AaKDEqDTwT2d4pC_JK8xvu8wdw/exec";
-const form=document.getElementById('contactForm'), statusBox=document.getElementById('status');
+const form=document.getElementById('contactForm'), statusBox=document.getElementById('statusBox');
 const studentTab=document.getElementById('studentTab'), tutorTab=document.getElementById('tutorTab');
 const formType=document.getElementById('formType');
 const studentOnly = [
