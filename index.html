@@ -101,7 +101,8 @@ footer{text-align:center;color:#89968b;font-size:10px;letter-spacing:.1em;margin
 <footer>家庭教師Link · LEARN WITH CONFIDENCE<br><span style="display:block;margin-top:8px;letter-spacing:0">※ 公開前に運営者情報・料金・対応地域・プライバシーポリシーを実態に合わせて掲載してください。</span></footer></div>
 <script>
 /* 公開前に Code.gs の WEB_APP_URL を設定してください。 */
-const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwedlVZ6aI9oitR2kB5hUc7ook8b-jNbsjtFnY5AnI2AaKDEqDTwT2d4pC_JK8xvu8wdw/exec";
+const TUTOR_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw_AzHgpiVP4U-ODJ_L5uFi5OnzB15djbwPhV8uStj4deV9eOfrG-r-PFEJRa09UXODcw/exec';
+ const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwedlVZ6aI9oitR2kB5hUc7ook8b-jNbsjtFnY5AnI2AaKDEqDTwT2d4pC_JK8xvu8wdw/exec";
 const form=document.getElementById('contactForm'), statusBox=document.getElementById('status');
 const studentTab=document.getElementById('studentTab'), tutorTab=document.getElementById('tutorTab');
 const formType=document.getElementById('formType');
@@ -123,13 +124,35 @@ document.querySelectorAll('[data-mode="tutor"]').forEach(link=>link.addEventList
 document.querySelectorAll('a[href="#contact"]').forEach(link=>link.addEventListener('click',()=>{if(link.dataset.mode!=='tutor')setMode('student');}));
 form.addEventListener('submit',async e=>{
  e.preventDefault(); if(!form.reportValidity())return;
- if(WEB_APP_URL.includes('PASTE_YOUR_')){statusBox.className='status err show';statusBox.textContent='送信先の設定がまだです。READMEの手順でGoogle Apps Scriptを公開し、WEB_APP_URLにURLを設定してください。';return;}
- const btn=document.getElementById('submitBtn');btn.disabled=true;btn.textContent='送信しています…';
- try{
-   const params=new URLSearchParams();
-   for(const [k,v] of new FormData(form).entries()) params.append(k, String(v).slice(0,3000));
-   params.set('pageOrigin',location.origin);
-   await fetch(WEB_APP_URL,{method:'POST',mode:'no-cors',body:params});
+const btn = document.getElementById('submitBtn');
+btn.disabled = true;
+btn.textContent = '送信しています…';
+
+try {
+  const params = new URLSearchParams();
+
+  for (const [k, v] of new FormData(form).entries()) {
+    params.append(k, String(v).slice(0, 3000));
+  }
+
+  params.set('pageOrigin', location.origin);
+
+  // フォームの種類によって送信先を切り替える
+  const isTutor = params.get('formType') === 'tutor';
+
+  const targetUrl = isTutor
+    ? TUTOR_WEB_APP_URL
+    : WEB_APP_URL;
+
+  if (targetUrl.includes('PASTE_YOUR_')) {
+    throw new Error('送信先のURLが設定されていません。');
+  }
+
+  await fetch(targetUrl, {
+    method: 'POST',
+    mode: 'no-cors',
+    body: params
+  });
  form.reset();
 setMode('student');
 
